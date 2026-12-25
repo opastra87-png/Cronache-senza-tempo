@@ -4,6 +4,12 @@
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
 <script>
+  function trackGameEvent(name, params = {}) {
+  if (typeof gtag === 'function') {
+    gtag('event', name, params);
+  }
+}
+
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
@@ -321,6 +327,7 @@
           state.level += 1;
           state.levelAnswers = 0;
           showToast(`Nuova era: ${LEVEL_NAMES[state.level]} (Livello ${state.level}/5)`);
+          trackGameEvent('era_raggiunta');
         } else {
           state.victory = true;
           state.gameOver = true;
@@ -350,6 +357,7 @@
     function shareResult() {
       const outcome = state.victory
         ? `Ho completato tutte e 5 le ere (${state.turn}/50 scelte)!`
+        trackGameEvent('vittoria_storica');
         : `Sono arrivato all'Era ${state.level}/5 (${state.turn} scelte).`;
       const text = `Cronache Senza Tempo — ${outcome} Record: ${best}. Gioca qui: ${location.href}`;
       if (navigator.share) {
@@ -394,6 +402,8 @@
         cardEl.innerHTML = `
           <div>
             <span class="era">Fine del ciclo · Era ${state.level}/5</span>
+            trackGameEvent('fine_ciclo', { scelte: turni_o_scelte, era: era_attuale });
+
             <h1 class="title">Sei durato ${state.turn} scelte</h1>
             <p class="text">${state.reason}</p>
             <div class="parallel"><strong>Epoca raggiunta:</strong> ${LEVEL_NAMES[state.level]}.</div>
