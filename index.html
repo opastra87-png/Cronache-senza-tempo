@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cronache Senza Tempo — Gestionale Storico</title>
+  <style>
+    :root {
+      --bg: #12110f;
+      --card: #1d1b17;
+      --ink: #f2ece1;
+      --muted: #b6ad9d;
+      --accent: #d4a359;
+      --danger: #d9534f;
+      --ok: #5cb85c;
+      --border: rgba(242, 236, 225, 0.14);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at top, #23201a, var(--bg) 68%);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+    }
+    .app {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    header strong { color: var(--ink); font-size: 15px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+    }
+    .stat-label { font-size: 11px; color: var(--muted); text-align: center; margin-bottom: 5px; }
+    .bar-wrap {
+      height: 8px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar {
+      height: 100%;
+      width: 50%;
+      background: var(--accent);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+    .stat-val { font-size: 11px; text-align: center; margin-top: 4px; color: var(--muted); }
+    .card {
+      flex: 1;
+      min-height: 290px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.35);
+    }
+    .era {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(212,163,89,0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .title { margin: 14px 0 8px; font-size: 22px; line-height: 1.2; }
+    .text { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .parallel {
+      margin-top: 16px;
+      padding: 12px;
+      border-left: 3px solid var(--accent);
+      background: rgba(212,163,89,0.08);
+      border-radius: 0 10px 10px 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    button {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #27241e;
+      color: var(--ink);
+      padding: 14px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+    button.primary { background: var(--accent); color: #16130e; border-color: transparent; }
+    .full { grid-column: 1 / -1; }
+    .toast {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ok);
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <strong>Cronache Senza Tempo</strong>
+      <span id="meta">Mese 1 · Record: 0</span>
+    </header>
+
+    <section class="stats" aria-label="Indicatori">
+      <div>
+        <div class="stat-label">Denaro</div>
+        <div class="bar-wrap"><div class="bar" id="bar-money"></div></div>
+        <div class="stat-val" id="val-money">50</div>
+      </div>
+      <div>
+        <div class="stat-label">Consenso</div>
+        <div class="bar-wrap"><div class="bar" id="bar-pop"></div></div>
+        <div class="stat-val" id="val-pop">50</div>
+      </div>
+      <div>
+        <div class="stat-label">Stabilità</div>
+        <div class="bar-wrap"><div class="bar" id="bar-stab"></div></div>
+        <div class="stat-val" id="val-stab">50</div>
+      </div>
+      <div>
+        <div class="stat-label">Influenza</div>
+        <div class="bar-wrap"><div class="bar" id="bar-inf"></div></div>
+        <div class="stat-val" id="val-inf">50</div>
+      </div>
+    </section>
+
+    <main class="card" id="card"></main>
+
+    <div class="choices" id="choices"></div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script>
+    const CARDS = [
+      {
+        era: "Roma III sec. · Oggi",
+        title: "Moneta che perde fiducia",
+        text: "Le casse sono vuote e i mercati chiedono garanzie. Conviene coniare più moneta o tagliare le spese?",
+        left: { label: "Stampa / Emetti", delta: { money: 22, pop: 6, stab: -18, inf: -10 } },
+        right: { label: "Taglia spese", delta: { money: 10, pop: -22, stab: 8, inf: 12 } }
+      },
+      {
+        era: "1929 · Finanza",
+        title: "Corsa agli sportelli",
+        text: "Una voce di crisi fa svuotare le banche in poche ore. Blocchi i prelievi o garantisci tutto?",
+        left: { label: "Blocca i conti", delta: { money: 15, pop: -24, stab: -14, inf: -8 } },
+        right: { label: "Salvataggio pubblico", delta: { money: -24, pop: 12, stab: 14, inf: 16 } }
+      },
+      {
+        era: "Rinascimento · Media",
+        title: "Pamphlet contro il potere",
+        text: "Le stamperie sfornano satire feroci sul tuo governo. Censuri i tipografi o rispondi con opere pubbliche?",
+        left: { label: "Censura subito", delta: { money: 4, pop: -18, stab: 14, inf: -16 } },
+        right: { label: "Grandi opere", delta: { money: -18, pop: 18, stab: 6, inf: 10 } }
+      },
+      {
+        era: "Guerra Fredda · Tech",
+        title: "Corsa al nuovo standard",
+        text: "Un'innovazione strategica può cambiare gli equilibri, ma richiede fondi enormi e rischi di sicurezza.",
+        left: { label: "Investi tutto", delta: { money: -22, pop: 5, stab: -8, inf: 24 } },
+        right: { label: "Accordo prudente", delta: { money: 8, pop: 4, stab: 12, inf: -14 } }
+      },
+      {
+        era: "Età Moderna · Lavoro",
+        title: "Sciopero nei porti",
+        text: "Le merci restano ferme e i prezzi salgono. Tratti sui salari o schiacci la protesta?",
+        left: { label: "Aumenta paghe", delta: { money: -20, pop: 20, stab: 10, inf: -12 } },
+        right: { label: "Pugno duro", delta: { money: 10, pop: -24, stab: -12, inf: 8 } }
+      },
+      {
+        era: "Impero · Geopolitica",
+        title: "Frontiera troppo lunga",
+        text: "Difendere ogni avamposto costa più del gettito fiscale. Ritiri le guarnigioni o alzi i tributi?",
+        left: { label: "Alza i tributi", delta: { money: 20, pop: -20, stab: -8, inf: 6 } },
+        right: { label: "Ripiega sui confini", delta: { money: 12, pop: -8, stab: 6, inf: -20 } }
+      }
+    ];
+
+    const LOSS_PARALLELS = {
+      money_low: "Bancarotta: come gli Stati in crisi di liquidità, senza credito non paghi né stipendi né difese.",
+      money_high: "Troppa ricchezza accumulata: i rivali ti accusano di accaparramento e muovono contro di te.",
+      pop_low: "Rivolta aperta: quando il costo della vita supera la pazienza, nessuna polizia basta a lungo.",
+      pop_high: "Troppa popolarità: l'élite teme di perdere il controllo e prepara la congiura.",
+      stab_low: "Collasso dell'ordine: le istituzioni si spaccano prima ancora che arrivi un nemico esterno.",
+      stab_high: "Rigidità estrema: un sistema bloccato soffoca l'adattamento e implodesotto shock improvvisi.",
+      inf_low: "Isolamento: senza alleati né credibilità, ogni crisi diventa terminale.",
+      inf_high: "Iper-esposizione: hai promesso troppo a troppi fronti e il sistema non regge il peso."
+    };
+
+    let state, best = Number(localStorage.getItem("cst_best") || 0);
+
+    function initGame() {
+      state = {
+        month: 1,
+        stats: { money: 50, pop: 50, stab: 50, inf: 50 },
+        lastCardIdx: -1,
+        gameOver: null
+      };
+      document.getElementById("toast").textContent = "";
+      render();
+    }
+
+    function pickCard() {
+      let idx = Math.floor(Math.random() * CARDS.length);
+      if (CARDS.length > 1 && idx === state.lastCardIdx) {
+        idx = (idx + 1) % CARDS.length;
+      }
+      state.lastCardIdx = idx;
+      return CARDS[idx];
+    }
+
+    function checkLoss() {
+      for (const [k, v] of Object.entries(state.stats)) {
+        if (v <= 0) return LOSS_PARALLELS[`${k}_low`];
+        if (v >= 100) return LOSS_PARALLELS[`${k}_high`];
+      }
+      return null;
+    }
+
+    function applyChoice(choice) {
+      for (const k of Object.keys(state.stats)) {
+        state.stats[k] = Math.max(0, Math.min(100, state.stats[k] + (choice.delta[k] || 0)));
+      }
+      const loss = checkLoss();
+      if (loss) {
+        const survived = state.month - 1;
+        if (survived > best) {
+          best = survived;
+          localStorage.setItem("cst_best", String(best));
+        }
+        state.gameOver = { survived, loss };
+      } else {
+        state.month += 1;
+        state.currentCard = pickCard();
+      }
+      render();
+    }
+
+    function setBar(id, val) {
+      const el = document.getElementById(`bar-${id}`);
+      const txt = document.getElementById(`val-${id}`);
+      el.style.width = `${val}%`;
+      txt.textContent = val;
+      if (val <= 20 || val >= 80) el.style.backgroundColor = "var(--danger)";
+      else el.style.backgroundColor = "var(--accent)";
+    }
+
+    function shareResult() {
+      const msg = `Cronache Senza Tempo: sono sopravvissuto ${state.gameOver.survived} mesi (record: ${best}). Riuscirai a bilanciare meglio Storia e potere?`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(msg).then(() => {
+          document.getElementById("toast").textContent = "Risultato copiato negli appunti.";
+        });
+      }
+    }
+
+    function render() {
+      document.getElementById("meta").textContent = `Mese ${state.month} · Record: ${best}`;
+      setBar("money", state.stats.money);
+      setBar("pop", state.stats.pop);
+      setBar("stab", state.stats.stab);
+      setBar("inf", state.stats.inf);
+
+      const cardEl = document.getElementById("card");
+      const choicesEl = document.getElementById("choices");
+
+      if (state.gameOver) {
+        cardEl.innerHTML = `
+          <div>
+            <span class="era">Fine del ciclo</span>
+            <h1 class="title">Sei durato ${state.gameOver.survived} ${state.gameOver.survived === 1 ? "mese" : "mesi"}</h1>
+            <p class="text">Una delle barre ha toccato il limite.</p>
+            <div class="parallel"><strong>Parallelo storico:</strong> ${state.gameOver.loss}</div>
+          </div>
+        `;
+        choicesEl.innerHTML = `
+          <button class="primary full" onclick="initGame()">Riprova</button>
+          <button class="full" onclick="shareResult()">Condividi risultato</button>
+        `;
+        return;
+      }
+
+      if (!state.currentCard) state.currentCard = pickCard();
+      const c = state.currentCard;
+      cardEl.innerHTML = `
+        <div>
+          <span class="era">${c.era}</span>
+          <h1 class="title">${c.title}</h1>
+          <p class="text">${c.text}</p>
+        </div>
+        <div class="parallel">Regola: non far mai toccare 0 o 100 a nessuna barra.</div>
+      `;
+
+      choicesEl.innerHTML = "";
+      [c.left, c.right].forEach((choice, i) => {
+        const btn = document.createElement("button");
+        btn.textContent = choice.label;
+        btn.onclick = () => applyChoice(choice);
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    initGame();
+  </script>
+</body>
+</html>
