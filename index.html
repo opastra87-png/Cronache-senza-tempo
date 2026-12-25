@@ -164,7 +164,7 @@
   </div>
 
   <script>
-    const CARDS = [
+        const CARDS = [
       {
         era: "Roma III sec. · Oggi",
         title: "Moneta che perde fiducia",
@@ -206,8 +206,93 @@
         text: "Difendere ogni avamposto costa più del gettito fiscale. Ritiri le guarnigioni o alzi i tributi?",
         left: { label: "Alza i tributi", delta: { money: 20, pop: -20, stab: -8, inf: 6 } },
         right: { label: "Ripiega sui confini", delta: { money: 12, pop: -8, stab: 6, inf: -20 } }
+      },
+      {
+        era: "Venezia · Commercio",
+        title: "Dazio sulle rotte chiave",
+        text: "I mercanti stranieri minacciano di cambiare porto. Abbassi le tariffe o imponi un pedaggio extra?",
+        left: { label: "Pedaggio extra", delta: { money: 21, pop: -10, stab: -6, inf: -16 } },
+        right: { label: "Rotte aperte", delta: { money: -14, pop: 12, stab: 8, inf: 18 } }
+      },
+      {
+        era: "1973 · Energia",
+        title: "Rifornimenti a singhiozzo",
+        text: "Il costo dell'energia impenna e le fabbriche rallentano. Razionamento o sussidi temporanei?",
+        left: { label: "Razione i consumi", delta: { money: 12, pop: -21, stab: 12, inf: -8 } },
+        right: { label: "Sussidi pubblici", delta: { money: -23, pop: 19, stab: -6, inf: 6 } }
+      },
+      {
+        era: "Atene · Democrazia",
+        title: "Voto sull'emergenza",
+        text: "L'assemblea chiede poteri speciali per chiudere una crisi. Accetti la deroga o resti alle regole?",
+        left: { label: "Poteri speciali", delta: { money: 6, pop: -14, stab: 22, inf: -18 } },
+        right: { label: "Resta alle regole", delta: { money: -8, pop: 14, stab: -16, inf: 12 } }
+      },
+      {
+        era: "Rivoluzione Ind. · Città",
+        title: "Esodo verso le periferie",
+        text: "I quartieri crescono più in fretta di fognature e scuole. Urbanizzi subito o lasci al mercato?",
+        left: { label: "Piano pubblico", delta: { money: -22, pop: 21, stab: 9, inf: -9 } },
+        right: { label: "Lascia al mercato", delta: { money: 14, pop: -19, stab: -12, inf: 14 } }
+      },
+      {
+        era: "Asburgo · Debito",
+        title: "Titoli in scadenza",
+        text: "I creditori chiedono il rinnovo a tassi duri. Ristruttura il debito o emetti obbligazioni patriottiche?",
+        left: { label: "Ristruttura", delta: { money: 16, pop: -6, stab: -15, inf: -21 } },
+        right: { label: "Bond ai cittadini", delta: { money: 18, pop: -15, stab: 5, inf: 8 } }
+      },
+      {
+        era: "Reti · Propaganda",
+        title: "Campagna virale ostile",
+        text: "Un'ondata di notizie false divide il Paese prima del voto. Apri i dati o lanci una contro-campagna?",
+        left: { label: "Trasparenza totale", delta: { money: -6, pop: 14, stab: -14, inf: 16 } },
+        right: { label: "Contro-campagna", delta: { money: -15, pop: -9, stab: 16, inf: -12 } }
+      },
+      {
+        era: "Cartagine · Alleanze",
+        title: "Trattato con i rivali",
+        text: "Un vecchio nemico offre tregua in cambio di un porto. Firmi l'intesa o armi la flotta?",
+        left: { label: "Firma la tregua", delta: { money: 14, pop: -12, stab: 15, inf: -19 } },
+        right: { label: "Arma la flotta", delta: { money: -21, pop: 13, stab: -9, inf: 17 } }
+      },
+      {
+        era: "1990 · Transizione",
+        title: "Privatizzazioni lampo",
+        text: "Le imprese statali perdono cassa ogni mese. Vendi in blocco o risani a piccoli lotti?",
+        left: { label: "Vendi in blocco", delta: { money: 24, pop: -22, stab: -10, inf: -6 } },
+        right: { label: "Risana a lotti", delta: { money: -16, pop: 11, stab: 12, inf: 7 } }
+      },
+      {
+        era: "Bizantini · Corte",
+        title: "Riforma del cerimoniale",
+        text: "L'aristocrazia pretende più titoli e privilegi. Tagli le rendite o compri la loro lealtà?",
+        left: { label: "Taglia privilegi", delta: { money: 13, pop: 15, stab: -18, inf: -20 } },
+        right: { label: "Compra lealtà", delta: { money: -19, pop: -14, stab: 11, inf: 19 } }
+      },
+      {
+        era: "Clima · Agricoltura",
+        title: "Raccolto sotto stress",
+        text: "Siccità e grandine dimezzano le scorte. Blocca l'export o importa grano a prezzo pieno?",
+        left: { label: "Blocca l'export", delta: { money: -12, pop: 19, stab: 6, inf: -18 } },
+        right: { label: "Importa a caro prezzo", delta: { money: -23, pop: 10, stab: 13, inf: 9 } }
+      },
+      {
+        era: "Fiere · Credito",
+        title: "Bolla immobiliare locale",
+        text: "I prezzi raddoppiano in due anni su mutui facili. Stringi il credito o lasci correre il boom?",
+        left: { label: "Stringi il credito", delta: { money: 9, pop: -19, stab: 14, inf: -7 } },
+        right: { label: "Lascia correre", delta: { money: 17, pop: 13, stab: -22, inf: 10 } }
+      },
+      {
+        era: "Diplomazia · Standard",
+        title: "Nuova camera di compensazione",
+        text: "Gli alleati propongono un sistema di pagamenti parallelo. Aderisci o resti sul vecchio circuito?",
+        left: { label: "Aderisci subito", delta: { money: -10, pop: 4, stab: -8, inf: 22 } },
+        right: { label: "Resta sul circuito", delta: { money: 11, pop: 5, stab: 14, inf: -16 } }
       }
     ];
+
 
     const LOSS_PARALLELS = {
       money_low: "Bancarotta: come gli Stati in crisi di liquidità, senza credito non paghi né stipendi né difese.",
