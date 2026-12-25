@@ -129,6 +129,19 @@
       color: var(--ok);
       min-height: 16px;
     }
+        .yt-link {
+      grid-column: 1 / -1;
+      text-align: center;
+      text-decoration: none;
+      border: 1px solid rgba(212,163,89,0.45);
+      border-radius: 16px;
+      padding: 12px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      background: rgba(212,163,89,0.08);
+    }
+
   </style>
 </head>
 <body>
@@ -395,10 +408,14 @@
             <div class="parallel"><strong>Parallelo storico:</strong> ${state.gameOver.loss}</div>
           </div>
         `;
-        choicesEl.innerHTML = `
+                choicesEl.innerHTML = `
           <button class="primary full" onclick="initGame()">Riprova</button>
           <button class="full" onclick="shareResult()">Condividi risultato</button>
+          <a class="yt-link" href="https://youtube.com/@parallelismistorici?si=obpz6kKh3ZhWkr9M" target="_blank" rel="noopener noreferrer">
+            Vai al canale Parallelismi Storici
+          </a>
         `;
+
         return;
       }
 
