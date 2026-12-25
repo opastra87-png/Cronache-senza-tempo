@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cronache Senza Tempo — Gestionale Storico</title>
   <meta property="og:title" content="Cronache Senza Tempo — Gestionale Storico" />
-  <meta property="og:description" content="4 indicatori, scelte secche e parallelismi storici: quanto riesci a sopravvivere?" />
-</head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Cronache Senza Tempo — Gestionale Storico</title>
+  <meta property="og:description" content="5 ere, 50 dilemmi storici e 4 barre da tenere in equilibrio: sopravvivi fino all'era contemporanea." />
   <style>
     :root {
       --bg: #12110f;
@@ -23,16 +21,16 @@
     body {
       margin: 0;
       min-height: 100dvh;
-      background: radial-gradient(circle at top, #23201a, var(--bg) 68%);
+      background: radial-gradient(circle at top, #242019 0%, var(--bg) 68%);
       color: var(--ink);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       display: flex;
       justify-content: center;
-      padding: 14px;
+      padding: 16px;
     }
     .app {
       width: 100%;
-      max-width: 440px;
+      max-width: 520px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -41,67 +39,71 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 14px;
-      color: var(--muted);
+      padding: 12px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      gap: 10px;
     }
-    header strong { color: var(--ink); font-size: 15px; }
+    header strong { font-size: 15px; letter-spacing: 0.2px; }
+    #meta { font-size: 12px; color: var(--muted); text-align: right; }
     .stats {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .stat {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px;
+      padding: 10px 12px;
     }
-    .stat-label { font-size: 11px; color: var(--muted); text-align: center; margin-bottom: 5px; }
-    .bar-wrap {
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .bar {
       height: 8px;
       background: rgba(255,255,255,0.08);
       border-radius: 999px;
       overflow: hidden;
     }
-    .bar {
+    .fill {
       height: 100%;
       width: 50%;
       background: var(--accent);
-      transition: width 0.25s ease, background-color 0.25s ease;
+      transition: width 0.25s ease, background 0.25s ease;
     }
-    .stat-val { font-size: 11px; text-align: center; margin-top: 4px; color: var(--muted); }
     .card {
-      flex: 1;
-      min-height: 290px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 20px;
+      min-height: 260px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 16px 36px rgba(0,0,0,0.35);
+      gap: 14px;
     }
     .era {
       display: inline-block;
       font-size: 11px;
-      letter-spacing: 0.08em;
       text-transform: uppercase;
+      letter-spacing: 0.9px;
       color: var(--accent);
-      border: 1px solid rgba(212,163,89,0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      width: fit-content;
+      font-weight: 700;
     }
-    .title { margin: 14px 0 8px; font-size: 22px; line-height: 1.2; }
-    .text { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .title { margin: 6px 0 8px; font-size: 21px; line-height: 1.2; }
+    .text { margin: 0 0 12px; font-size: 15px; line-height: 1.5; color: var(--ink); }
     .parallel {
-      margin-top: 16px;
-      padding: 12px;
-      border-left: 3px solid var(--accent);
-      background: rgba(212,163,89,0.08);
-      border-radius: 0 10px 10px 0;
       font-size: 13px;
-      line-height: 1.45;
-      color: var(--ink);
+      color: var(--muted);
+      border-left: 2px solid var(--accent);
+      padding-left: 10px;
+      line-height: 1.4;
     }
     .choices {
       display: grid;
@@ -109,10 +111,10 @@
       gap: 10px;
     }
     button {
+      background: var(--card);
+      color: var(--ink);
       border: 1px solid var(--border);
       border-radius: 16px;
-      background: #27241e;
-      color: var(--ink);
       padding: 14px 12px;
       font-size: 14px;
       font-weight: 600;
@@ -121,7 +123,7 @@
       transition: transform 0.08s ease, background 0.15s ease;
     }
     button:active { transform: scale(0.97); }
-    button.primary { background: var(--accent); color: #16130e; border-color: transparent; }
+    button.primary { background: var(--accent); color: #15120d; border-color: transparent; }
     .full { grid-column: 1 / -1; }
     .toast {
       text-align: center;
@@ -129,7 +131,7 @@
       color: var(--ok);
       min-height: 16px;
     }
-        .yt-link {
+    .yt-link {
       grid-column: 1 / -1;
       text-align: center;
       text-decoration: none;
@@ -141,256 +143,217 @@
       font-weight: 600;
       background: rgba(212,163,89,0.08);
     }
-
   </style>
 </head>
 <body>
   <div class="app">
     <header>
       <strong>Cronache Senza Tempo</strong>
-      <span id="meta">Mese 1 · Record: 0</span>
+      <span id="meta">Era 1/5 · 0/10 · Record: 0</span>
     </header>
 
-    <section class="stats" aria-label="Indicatori">
-      <div>
-        <div class="stat-label">Denaro</div>
-        <div class="bar-wrap"><div class="bar" id="bar-money"></div></div>
-        <div class="stat-val" id="val-money">50</div>
+    <section class="stats">
+      <div class="stat">
+        <div class="stat-top"><span>Risorse</span><span id="money-val">50</span></div>
+        <div class="bar"><div id="money-bar" class="fill"></div></div>
       </div>
-      <div>
-        <div class="stat-label">Consenso</div>
-        <div class="bar-wrap"><div class="bar" id="bar-pop"></div></div>
-        <div class="stat-val" id="val-pop">50</div>
+      <div class="stat">
+        <div class="stat-top"><span>Consenso</span><span id="pop-val">50</span></div>
+        <div class="bar"><div id="pop-bar" class="fill"></div></div>
       </div>
-      <div>
-        <div class="stat-label">Stabilità</div>
-        <div class="bar-wrap"><div class="bar" id="bar-stab"></div></div>
-        <div class="stat-val" id="val-stab">50</div>
+      <div class="stat">
+        <div class="stat-top"><span>Ordine</span><span id="stab-val">50</span></div>
+        <div class="bar"><div id="stab-bar" class="fill"></div></div>
       </div>
-      <div>
-        <div class="stat-label">Influenza</div>
-        <div class="bar-wrap"><div class="bar" id="bar-inf"></div></div>
-        <div class="stat-val" id="val-inf">50</div>
+      <div class="stat">
+        <div class="stat-top"><span>Influenza</span><span id="inf-val">50</span></div>
+        <div class="bar"><div id="inf-bar" class="fill"></div></div>
       </div>
     </section>
 
-    <main class="card" id="card"></main>
-
-    <div class="choices" id="choices"></div>
-    <div class="toast" id="toast"></div>
+    <main id="card" class="card"></main>
+    <section id="choices" class="choices"></section>
+    <div id="toast" class="toast"></div>
   </div>
 
   <script>
-        const CARDS = [
-      {
-        era: "Roma III sec. · Oggi",
-        title: "Moneta che perde fiducia",
-        text: "Le casse sono vuote e i mercati chiedono garanzie. Conviene coniare più moneta o tagliare le spese?",
-        left: { label: "Stampa / Emetti", delta: { money: 22, pop: 6, stab: -18, inf: -10 } },
-        right: { label: "Taglia spese", delta: { money: 10, pop: -22, stab: 8, inf: 12 } }
-      },
-      {
-        era: "1929 · Finanza",
-        title: "Corsa agli sportelli",
-        text: "Una voce di crisi fa svuotare le banche in poche ore. Blocchi i prelievi o garantisci tutto?",
-        left: { label: "Blocca i conti", delta: { money: 15, pop: -24, stab: -14, inf: -8 } },
-        right: { label: "Salvataggio pubblico", delta: { money: -24, pop: 12, stab: 14, inf: 16 } }
-      },
-      {
-        era: "Rinascimento · Media",
-        title: "Pamphlet contro il potere",
-        text: "Le stamperie sfornano satire feroci sul tuo governo. Censuri i tipografi o rispondi con opere pubbliche?",
-        left: { label: "Censura subito", delta: { money: 4, pop: -18, stab: 14, inf: -16 } },
-        right: { label: "Grandi opere", delta: { money: -18, pop: 18, stab: 6, inf: 10 } }
-      },
-      {
-        era: "Guerra Fredda · Tech",
-        title: "Corsa al nuovo standard",
-        text: "Un'innovazione strategica può cambiare gli equilibri, ma richiede fondi enormi e rischi di sicurezza.",
-        left: { label: "Investi tutto", delta: { money: -22, pop: 5, stab: -8, inf: 24 } },
-        right: { label: "Accordo prudente", delta: { money: 8, pop: 4, stab: 12, inf: -14 } }
-      },
-      {
-        era: "Età Moderna · Lavoro",
-        title: "Sciopero nei porti",
-        text: "Le merci restano ferme e i prezzi salgono. Tratti sui salari o schiacci la protesta?",
-        left: { label: "Aumenta paghe", delta: { money: -20, pop: 20, stab: 10, inf: -12 } },
-        right: { label: "Pugno duro", delta: { money: 10, pop: -24, stab: -12, inf: 8 } }
-      },
-      {
-        era: "Impero · Geopolitica",
-        title: "Frontiera troppo lunga",
-        text: "Difendere ogni avamposto costa più del gettito fiscale. Ritiri le guarnigioni o alzi i tributi?",
-        left: { label: "Alza i tributi", delta: { money: 20, pop: -20, stab: -8, inf: 6 } },
-        right: { label: "Ripiega sui confini", delta: { money: 12, pop: -8, stab: 6, inf: -20 } }
-      },
-      {
-        era: "Venezia · Commercio",
-        title: "Dazio sulle rotte chiave",
-        text: "I mercanti stranieri minacciano di cambiare porto. Abbassi le tariffe o imponi un pedaggio extra?",
-        left: { label: "Pedaggio extra", delta: { money: 21, pop: -10, stab: -6, inf: -16 } },
-        right: { label: "Rotte aperte", delta: { money: -14, pop: 12, stab: 8, inf: 18 } }
-      },
-      {
-        era: "1973 · Energia",
-        title: "Rifornimenti a singhiozzo",
-        text: "Il costo dell'energia impenna e le fabbriche rallentano. Razionamento o sussidi temporanei?",
-        left: { label: "Razione i consumi", delta: { money: 12, pop: -21, stab: 12, inf: -8 } },
-        right: { label: "Sussidi pubblici", delta: { money: -23, pop: 19, stab: -6, inf: 6 } }
-      },
-      {
-        era: "Atene · Democrazia",
-        title: "Voto sull'emergenza",
-        text: "L'assemblea chiede poteri speciali per chiudere una crisi. Accetti la deroga o resti alle regole?",
-        left: { label: "Poteri speciali", delta: { money: 6, pop: -14, stab: 22, inf: -18 } },
-        right: { label: "Resta alle regole", delta: { money: -8, pop: 14, stab: -16, inf: 12 } }
-      },
-      {
-        era: "Rivoluzione Ind. · Città",
-        title: "Esodo verso le periferie",
-        text: "I quartieri crescono più in fretta di fognature e scuole. Urbanizzi subito o lasci al mercato?",
-        left: { label: "Piano pubblico", delta: { money: -22, pop: 21, stab: 9, inf: -9 } },
-        right: { label: "Lascia al mercato", delta: { money: 14, pop: -19, stab: -12, inf: 14 } }
-      },
-      {
-        era: "Asburgo · Debito",
-        title: "Titoli in scadenza",
-        text: "I creditori chiedono il rinnovo a tassi duri. Ristruttura il debito o emetti obbligazioni patriottiche?",
-        left: { label: "Ristruttura", delta: { money: 16, pop: -6, stab: -15, inf: -21 } },
-        right: { label: "Bond ai cittadini", delta: { money: 18, pop: -15, stab: 5, inf: 8 } }
-      },
-      {
-        era: "Reti · Propaganda",
-        title: "Campagna virale ostile",
-        text: "Un'ondata di notizie false divide il Paese prima del voto. Apri i dati o lanci una contro-campagna?",
-        left: { label: "Trasparenza totale", delta: { money: -6, pop: 14, stab: -14, inf: 16 } },
-        right: { label: "Contro-campagna", delta: { money: -15, pop: -9, stab: 16, inf: -12 } }
-      },
-      {
-        era: "Cartagine · Alleanze",
-        title: "Trattato con i rivali",
-        text: "Un vecchio nemico offre tregua in cambio di un porto. Firmi l'intesa o armi la flotta?",
-        left: { label: "Firma la tregua", delta: { money: 14, pop: -12, stab: 15, inf: -19 } },
-        right: { label: "Arma la flotta", delta: { money: -21, pop: 13, stab: -9, inf: 17 } }
-      },
-      {
-        era: "1990 · Transizione",
-        title: "Privatizzazioni lampo",
-        text: "Le imprese statali perdono cassa ogni mese. Vendi in blocco o risani a piccoli lotti?",
-        left: { label: "Vendi in blocco", delta: { money: 24, pop: -22, stab: -10, inf: -6 } },
-        right: { label: "Risana a lotti", delta: { money: -16, pop: 11, stab: 12, inf: 7 } }
-      },
-      {
-        era: "Bizantini · Corte",
-        title: "Riforma del cerimoniale",
-        text: "L'aristocrazia pretende più titoli e privilegi. Tagli le rendite o compri la loro lealtà?",
-        left: { label: "Taglia privilegi", delta: { money: 13, pop: 15, stab: -18, inf: -20 } },
-        right: { label: "Compra lealtà", delta: { money: -19, pop: -14, stab: 11, inf: 19 } }
-      },
-      {
-        era: "Clima · Agricoltura",
-        title: "Raccolto sotto stress",
-        text: "Siccità e grandine dimezzano le scorte. Blocca l'export o importa grano a prezzo pieno?",
-        left: { label: "Blocca l'export", delta: { money: -12, pop: 19, stab: 6, inf: -18 } },
-        right: { label: "Importa a caro prezzo", delta: { money: -23, pop: 10, stab: 13, inf: 9 } }
-      },
-      {
-        era: "Fiere · Credito",
-        title: "Bolla immobiliare locale",
-        text: "I prezzi raddoppiano in due anni su mutui facili. Stringi il credito o lasci correre il boom?",
-        left: { label: "Stringi il credito", delta: { money: 9, pop: -19, stab: 14, inf: -7 } },
-        right: { label: "Lascia correre", delta: { money: 17, pop: 13, stab: -22, inf: 10 } }
-      },
-      {
-        era: "Diplomazia · Standard",
-        title: "Nuova camera di compensazione",
-        text: "Gli alleati propongono un sistema di pagamenti parallelo. Aderisci o resti sul vecchio circuito?",
-        left: { label: "Aderisci subito", delta: { money: -10, pop: 4, stab: -8, inf: 22 } },
-        right: { label: "Resta sul circuito", delta: { money: 11, pop: 5, stab: 14, inf: -16 } }
-      }
-    ];
-
-
-    const LOSS_PARALLELS = {
-      money_low: "Bancarotta: come gli Stati in crisi di liquidità, senza credito non paghi né stipendi né difese.",
-      money_high: "Troppa ricchezza accumulata: i rivali ti accusano di accaparramento e muovono contro di te.",
-      pop_low: "Rivolta aperta: quando il costo della vita supera la pazienza, nessuna polizia basta a lungo.",
-      pop_high: "Troppa popolarità: l'élite teme di perdere il controllo e prepara la congiura.",
-      stab_low: "Collasso dell'ordine: le istituzioni si spaccano prima ancora che arrivi un nemico esterno.",
-      stab_high: "Rigidità estrema: un sistema bloccato soffoca l'adattamento e implodesotto shock improvvisi.",
-      inf_low: "Isolamento: senza alleati né credibilità, ogni crisi diventa terminale.",
-      inf_high: "Iper-esposizione: hai promesso troppo a troppi fronti e il sistema non regge il peso."
+    const YT_URL = "https://youtube.com/@parallelismistorici?si=obpz6kKh3ZhWkr9M";
+    const LEVEL_NAMES = {
+      1: "Antichità",
+      2: "Medioevo",
+      3: "Età Moderna",
+      4: "Età Industriale",
+      5: "Età Contemporanea"
     };
 
-    let state, best = Number(localStorage.getItem("cst_best") || 0);
+    const CARDS = [
+      // LIV 1 — ANTICHITÀ (10 carte)
+      { id: 1, level: 1, era: "Liv 1 · Antichità", title: "Moneta tosata", text: "I mercanti limano i bordi delle monete d'argento prima di pagarle.", parallel: "Inflazione silenziosa e perdita di fiducia valutaria.", a: { label: "Conia nuovo argento", eff: { money: -14, pop: 4, stab: 10, inf: 4 } }, b: { label: "Fingi di non vedere", eff: { money: 8, pop: -8, stab: -10, inf: -4 } } },
+      { id: 2, level: 1, era: "Liv 1 · Antichità", title: "Grano nei porti", text: "Le navi del grano sono ferme per il vento contrario e i forni chiudono.", parallel: "Colli di bottiglia logistici e rincari alimentari.", a: { label: "Compra all'estero", eff: { money: -16, pop: 12, stab: 6, inf: -2 } }, b: { label: "Razione le famiglie", eff: { money: 6, pop: -14, stab: -6, inf: 6 } } },
+      { id: 3, level: 1, era: "Liv 1 · Antichità", title: "Ludi nel circo", text: "Il popolo chiede giochi grandiosi per dimenticare le tasse.", parallel: "Panem et circenses: intrattenimento per anestetizzare il malcontento.", a: { label: "Finanzia lo spettacolo", eff: { money: -14, pop: 16, stab: 2, inf: 5 } }, b: { label: "Taglia le spese", eff: { money: 10, pop: -12, stab: 4, inf: -5 } } },
+      { id: 4, level: 1, era: "Liv 1 · Antichità", title: "Governatore avido", text: "Un proconsole accumula ville e oro ai confini senza inviare tributi.", parallel: "Corruzione periferica e cattura dello Stato.", a: { label: "Revocalo e processalo", eff: { money: 6, pop: 6, stab: -10, inf: 12 } }, b: { label: "Patteggia una quota", eff: { money: 12, pop: -6, stab: 2, inf: -8 } } },
+      { id: 5, level: 1, era: "Liv 1 · Antichità", title: "Strade di pietra", text: "I tratti militari sono dissestati ma i senatori vogliono mura urbane.", parallel: "Manutenzione infrastrutturale vs opere di facciata.", a: { label: "Ripara le strade", eff: { money: -12, pop: 4, stab: 12, inf: 8 } }, b: { label: "AbBellisci la capitale", eff: { money: -10, pop: 10, stab: -4, inf: 6 } } },
+      { id: 6, level: 1, era: "Liv 1 · Antichità", title: "Oracolo del tempio", text: "I sacerdoti annunciano un presagio sfavorevole proprio prima del voto.", parallel: "Strumentalizzazione simbolica e narrativa elettorale.", a: { label: "Sostieni il tempio", eff: { money: -8, pop: 8, stab: 6, inf: 10 } }, b: { label: "Smentisci il presagio", eff: { money: 4, pop: -8, stab: -8, inf: -8 } } },
+      { id: 7, level: 1, era: "Liv 1 · Antichità", title: "Coloni senza terra", text: "I veterani chiedono appezzamenti sottraendoli ai grandi latifondi.", parallel: "Riforma agraria e scontro con i patrimoni consolidati.", a: { label: "Assegna i terreni", eff: { money: -6, pop: 14, stab: -10, inf: 6 } }, b: { label: "Paga una liquidazione", eff: { money: -14, pop: 2, stab: 8, inf: -4 } } },
+      { id: 8, level: 1, era: "Liv 1 · Antichità", title: "Spie nel senato", text: "Messaggi cifrati provano che un'alleanza rivale finanzia i tribuni.", parallel: "Ingerenze esterne nella politica interna.", a: { label: "Pubblica le prove", eff: { money: 0, pop: 8, stab: -12, inf: 12 } }, b: { label: "Indaga in segreto", eff: { money: -8, pop: -2, stab: 8, inf: 6 } } },
+      { id: 9, level: 1, era: "Liv 1 · Antichità", title: "Acquedotto rotto", text: "Una faglia spezza la condotta principale verso i quartieri popolari.", parallel: "Emergenze idriche e vulnerabilità delle reti civiche.", a: { label: "Chiama tutti i fabbri", eff: { money: -15, pop: 12, stab: 8, inf: 2 } }, b: { label: "Apri le cisterne", eff: { money: -4, pop: -6, stab: -6, inf: 0 } } },
+      { id: 10, level: 1, era: "Liv 1 · Antichità", title: "Tributo di pace", text: "I popoli di confine offrono oro in cambio della rinuncia a due forti.", parallel: "Concessioni territoriali per comprare stabilità breve.", a: { label: "Accetta l'oro", eff: { money: 16, pop: -6, stab: 4, inf: -12 } }, b: { label: "Mantieni i forti", eff: { money: -12, pop: 6, stab: -4, inf: 12 } } },
+
+      // LIV 2 — MEDIOEVO (10 carte)
+      { id: 11, level: 2, era: "Liv 2 · Medioevo", title: "Pedaggio sul fiume", text: "I signori locali raddoppiano il dazio sul ponte mercantile.", parallel: "Barriere interne e frammentazione del mercato.", a: { label: "Abolisci il pedaggio", eff: { money: -10, pop: 8, stab: -8, inf: 10 } }, b: { label: "Dividi l'incasso", eff: { money: 10, pop: -6, stab: 6, inf: -4 } } },
+      { id: 12, level: 2, era: "Liv 2 · Medioevo", title: "Corporazione dei lanaioli", text: "Le botteghe minacciano la serrata se non abbassi le gabelle.", parallel: "Scioperi di categoria e potere negoziale dei sindacati.", a: { label: "Concedi sgravi", eff: { money: -12, pop: 8, stab: 10, inf: 0 } }, b: { label: "Imponi la ripresa", eff: { money: 6, pop: -12, stab: -10, inf: 6 } } },
+      { id: 13, level: 2, era: "Liv 2 · Medioevo", title: "Quarantena al porto", text: "Una nave arriva con l'equipaggio febbricitante e merci preziose.", parallel: "Sanità pubblica contro continuità dei commerci.", a: { label: "Chiudi il porto", eff: { money: -16, pop: 6, stab: 10, inf: -2 } }, b: { label: "Scarica di notte", eff: { money: 12, pop: -14, stab: -12, inf: -4 } } },
+      { id: 14, level: 2, era: "Liv 2 · Medioevo", title: "Carta delle libertà", text: "I borghi chiedono statuti propri per eleggere i magistrati.", parallel: "Autonomia locale e decentramento amministrativo.", a: { label: "Firma la carta", eff: { money: -4, pop: 12, stab: 4, inf: -8 } }, b: { label: "Nega l'autonomia", eff: { money: 6, pop: -10, stab: -8, inf: 10 } } },
+      { id: 15, level: 2, era: "Liv 2 · Medioevo", title: "Scriptorium e copie", text: "I copisti chiedono di vietare i fogli volanti diffusi in fiera.", parallel: "Controllo dell'informazione e disintermediazione.", a: { label: "Imponi la censura", eff: { money: -2, pop: -8, stab: 10, inf: -6 } }, b: { label: "Lascia circolare", eff: { money: 4, pop: 8, stab: -6, inf: 8 } } },
+      { id: 16, level: 2, era: "Liv 2 · Medioevo", title: "Carestia d'inverno", text: "I granai della corte sono pieni mentre i villaggi bruciano legna.", parallel: "Riserve strategiche e legittimità sociale.", a: { label: "Apri i granai", eff: { money: -16, pop: 16, stab: 8, inf: 4 } }, b: { label: "Vendi a caro prezzo", eff: { money: 14, pop: -16, stab: -10, inf: -4 } } },
+      { id: 17, level: 2, era: "Liv 2 · Medioevo", title: "Mercenari in ritardo", text: "La compagnia di ventura minaccia il saccheggio per il saldo.", parallel: "Dipendenza da appaltatori esterni della sicurezza.", a: { label: "Paga con prestiti", eff: { money: -15, pop: 0, stab: 10, inf: -6 } }, b: { label: "Armi le milizie", eff: { money: -4, pop: 6, stab: -12, inf: 8 } } },
+      { id: 18, level: 2, era: "Liv 2 · Medioevo", title: "Reliquia contesa", text: "Due città si contendono un pellegrinaggio che vale oro.", parallel: "Turismo identitario e rivalità tra territori.", a: { label: "Media un accordo", eff: { money: 4, pop: 6, stab: 8, inf: 4 } }, b: { label: "Rivendica il primato", eff: { money: 8, pop: 4, stab: -10, inf: 10 } } },
+      { id: 19, level: 2, era: "Liv 2 · Medioevo", title: "Boschi comunali", text: "I nobili vogliono recintare la foresta per la caccia.", parallel: "Recinzioni dei beni comuni e conflitti ambientali.", a: { label: "Tutela i comuni", eff: { money: -4, pop: 12, stab: -4, inf: 6 } }, b: { label: "Consenti la recinzione", eff: { money: 10, pop: -12, stab: 6, inf: -6 } } },
+      { id: 20, level: 2, era: "Liv 2 · Medioevo", title: "Fiera d'autunno", text: "Banchieri stranieri chiedono immunità dai sequestri.", parallel: "Attrazione di capitali esteri e regole speciali.", a: { label: "Concedi immunità", eff: { money: 14, pop: -4, stab: 4, inf: 6 } }, b: { label: "Rifiuta le deroghe", eff: { money: -8, pop: 6, stab: -6, inf: -4 } } },
+
+      // LIV 3 — ETÀ MODERNA (10 carte)
+      { id: 21, level: 3, era: "Liv 3 · Età Moderna", title: "Titoli di Stato", text: "Per armare la flotta servono obbligazioni con cedole altissime.", parallel: "Debito sovrano e vincoli di bilancio pluriennali.", a: { label: "Emetti i titoli", eff: { money: 18, pop: 0, stab: 4, inf: -8 } }, b: { label: "Riduci il programma", eff: { money: -6, pop: 2, stab: 6, inf: -10 } } },
+      { id: 22, level: 3, era: "Liv 3 · Età Moderna", title: "Gazzette satiriche", text: "Un tipografo pubblica vignette pungenti sui tuoi ministri.", parallel: "Satira politica, media indipendenti e reputazione.", a: { label: "Tollera le stampe", eff: { money: 0, pop: 8, stab: -4, inf: 10 } }, b: { label: "Chiudi la stamperia", eff: { money: -2, pop: -12, stab: 6, inf: -10 } } },
+      { id: 23, level: 3, era: "Liv 3 · Età Moderna", title: "Monopolio delle spezie", text: "Una compagnia chiede l'esclusiva assoluta sulle rotte.", parallel: "Concentrazione di mercato e lobbying.", a: { label: "Firma il monopolio", eff: { money: 14, pop: -8, stab: 4, inf: 6 } }, b: { label: "Apri alle licenze", eff: { money: 4, pop: 8, stab: -4, inf: 4 } } },
+      { id: 24, level: 3, era: "Liv 3 · Età Moderna", title: "Catasto delle terre", text: "Mappare i beni rivela evasioni enormi tra le grandi famiglie.", parallel: "Fisco digitale, trasparenza e resistenze patrimoniali.", a: { label: "Approva il catasto", eff: { money: 12, pop: 4, stab: -10, inf: 8 } }, b: { label: "Archivia il progetto", eff: { money: -6, pop: -2, stab: 8, inf: -6 } } },
+      { id: 25, level: 3, era: "Liv 3 · Età Moderna", title: "Corsari nel canale", text: "Le navi mercantili chiedono scorta armata a spese del tesoro.", parallel: "Sicurezza delle catene di fornitura marittime.", a: { label: "Attiva la scorta", eff: { money: -14, pop: 4, stab: 10, inf: 6 } }, b: { label: "Assicurazione privata", eff: { money: 4, pop: -6, stab: -6, inf: -2 } } },
+      { id: 26, level: 3, era: "Liv 3 · Età Moderna", title: "Accademia delle scienze", text: "Studiosi chiedono fondi per mappe, ottica e macchine idrauliche.", parallel: "Investimenti in R&S senza ritorno immediato.", a: { label: "Finanzia la ricerca", eff: { money: -10, pop: 4, stab: 4, inf: 14 } }, b: { label: "Dirossa sui forti", eff: { money: -8, pop: 0, stab: 8, inf: -8 } } },
+      { id: 27, level: 3, era: "Liv 3 · Età Moderna", title: "Dazio sul pane", text: "I proprietari terrieri chiedono barriere contro il grano estero.", parallel: "Protezionismo agricolo e costo della vita.", a: { label: "Alza i dazi", eff: { money: 6, pop: -12, stab: 4, inf: -4 } }, b: { label: "Libera importazione", eff: { money: -6, pop: 12, stab: -4, inf: 4 } } },
+      { id: 28, level: 3, era: "Liv 3 · Età Moderna", title: "Banca di sconto", text: "I mercanti propongono una stanza di compensazione centrale.", parallel: "Stabilità bancaria e ruolo del prestatore di ultima istanza.", a: { label: "Istituisci la banca", eff: { money: 10, pop: 0, stab: 10, inf: 6 } }, b: { label: "Resta sul contante", eff: { money: -6, pop: 2, stab: -6, inf: -6 } } },
+      { id: 29, level: 3, era: "Liv 3 · Età Moderna", title: "Riforma dei tribunali", text: "I processi durano decenni e bloccano i contratti.", parallel: "Efficienza della giustizia e certezza del diritto.", a: { label: "Snellisci i riti", eff: { money: -6, pop: 8, stab: 10, inf: 6 } }, b: { label: "Mantieni i privilegi", eff: { money: 4, pop: -8, stab: -6, inf: -4 } } },
+      { id: 30, level: 3, era: "Liv 3 · Età Moderna", title: "Ambasciata rivale", text: "Una potenza vicina propone un trattato segreto di non aggressione.", parallel: "Diplomazia parallela e affidabilità internazionale.", a: { label: "Firma l'intesa", eff: { money: 6, pop: -4, stab: 10, inf: -6 } }, b: { label: "Rendi tutto pubblico", eff: { money: -2, pop: 8, stab: -8, inf: 10 } } },
+
+      // LIV 4 — ETÀ INDUSTRIALE (10 carte)
+      { id: 31, level: 4, era: "Liv 4 · Età Industriale", title: "Linea ferroviaria", text: "Il tracciato unisce i mercati ma attraversa campi di piccoli coltivatori.", parallel: "Grandiopere, espropri e consenso territoriale.", a: { label: "Indennizza e costruisci", eff: { money: -16, pop: 8, stab: 8, inf: 12 } }, b: { label: "Espropria in fretta", eff: { money: -8, pop: -14, stab: -4, inf: 10 } } },
+      { id: 32, level: 4, era: "Liv 4 · Età Industriale", title: "Turni in fabbrica", text: "Gli operai chiedono dodici ore massime e sicurezza sui macchinari.", parallel: "Diritti del lavoro e margini industriali.", a: { label: "Approva la legge", eff: { money: -10, pop: 14, stab: 8, inf: 4 } }, b: { label: "Difendi i turni", eff: { money: 10, pop: -14, stab: -10, inf: -4 } } },
+      { id: 33, level: 4, era: "Liv 4 · Età Industriale", title: "Telegrafo di Stato", text: "Le linee collegano le province in tempo reale ma costano care.", parallel: "Infrastrutture di comunicazione e controllo del flusso.", a: { label: "Nazionalizza la rete", eff: { money: -12, pop: 4, stab: 10, inf: 12 } }, b: { label: "Affida ai privati", eff: { money: 8, pop: -2, stab: -4, inf: -4 } } },
+      { id: 34, level: 4, era: "Liv 4 · Età Industriale", title: "Fumo sulle città", text: "Le ciminiere aumentano l'export ma l'aria è irrespirabile.", parallel: "Esternalità ambientali e salute pubblica.", a: { label: "Imponi filtri", eff: { money: -10, pop: 10, stab: 2, inf: 4 } }, b: { label: "Priorità all'export", eff: { money: 12, pop: -10, stab: -4, inf: 0 } } },
+      { id: 35, level: 4, era: "Liv 4 · Età Industriale", title: "Corsa ai brevetti", text: "Due inventori chiedono tutela esclusiva su un telaio automatico.", parallel: "Proprietà intellettuale e velocità di diffusione.", a: { label: "Tutela il brevetto", eff: { money: 6, pop: -4, stab: 4, inf: 8 } }, b: { label: "Licenza aperta", eff: { money: -4, pop: 8, stab: 2, inf: 10 } } },
+      { id: 36, level: 4, era: "Liv 4 · Età Industriale", title: "Crisi delle borse", text: "Una banca d'affari è sull'orlo del fallimento dopo un crollo.", parallel: "Salvataggio sistemico e moral hazard.", a: { label: "Salva la banca", eff: { money: -18, pop: -10, stab: 12, inf: -2 } }, b: { label: "Lascia fallire", eff: { money: 4, pop: 4, stab: -16, inf: -8 } } },
+      { id: 37, level: 4, era: "Liv 4 · Età Industriale", title: "Scuole tecniche", text: "Servono ingegneri e operai qualificati per restare competitivi.", parallel: "Capitale umano e mobilità sociale.", a: { label: "Apri le scuole", eff: { money: -12, pop: 10, stab: 6, inf: 10 } }, b: { label: "Importa tecnici", eff: { money: -6, pop: -4, stab: 2, inf: -2 } } },
+      { id: 38, level: 4, era: "Liv 4 · Età Industriale", title: "Cassa pensioni", text: "I lavoratori anziani non hanno più reddito né rete familiare.", parallel: "Welfare state e sostenibilità demografica.", a: { label: "Avvia la cassa", eff: { money: -14, pop: 14, stab: 8, inf: 2 } }, b: { label: "Rinvia la riforma", eff: { money: 6, pop: -12, stab: -6, inf: -4 } } },
+      { id: 39, level: 4, era: "Liv 4 · Età Industriale", title: "Tariffa doganale", text: "I cantieri navali chiedono protezione contro i concorrenti esteri.", parallel: "Guerre commerciali e ritorsioni sui beni.", a: { label: "Alza le tariffe", eff: { money: 6, pop: 2, stab: -6, inf: -6 } }, b: { label: "Accordo bilaterale", eff: { money: 8, pop: -2, stab: 8, inf: 6 } } },
+      { id: 40, level: 4, era: "Liv 4 · Età Industriale", title: "Stampa quotidiana", text: "I giornali popolari amplificano ogni voce di piazza.", parallel: "Opinione pubblica istantanea e polarizzazione.", a: { label: "Trasparenza totale", eff: { money: 0, pop: 8, stab: -8, inf: 12 } }, b: { label: "Comunicati ufficiali", eff: { money: -4, pop: -6, stab: 8, inf: -4 } } },
+
+      // LIV 5 — ETÀ CONTEMPORANEA (10 carte)
+      { id: 41, level: 5, era: "Liv 5 · Età Contemporanea", title: "Algoritmi nel feed", text: "Le piattaforme premiano la rabbia perché trattiene più attenzione.", parallel: "Economia dell'attenzione e tenuta democratica.", a: { label: "Regola i feed", eff: { money: -6, pop: 4, stab: 10, inf: 6 } }, b: { label: "Zero interventi", eff: { money: 8, pop: -6, stab: -10, inf: -2 } } },
+      { id: 42, level: 5, era: "Liv 5 · Età Contemporanea", title: "Rete elettrica", text: "Un picco di domanda mette sotto stress le centrali nel pieno dell'inverno.", parallel: "Transizione energetica e sicurezza delle forniture.", a: { label: "Diversifica subito", eff: { money: -16, pop: 8, stab: 10, inf: 8 } }, b: { label: "Distacchi a rotazione", eff: { money: 4, pop: -14, stab: -8, inf: -4 } } },
+      { id: 43, level: 5, era: "Liv 5 · Età Contemporanea", title: "Fabbriche di chip", text: "I semiconduttori scarseggiano e bloccano auto, sanità e difesa.", parallel: "Reshoring tecnologico e dipendenze strategiche.", a: { label: "Incentiva gli impianti", eff: { money: -18, pop: 6, stab: 8, inf: 14 } }, b: { label: "Dipendi dall'import", eff: { money: 6, pop: -6, stab: -8, inf: -10 } } },
+      { id: 44, level: 5, era: "Liv 5 · Età Contemporanea", title: "Deepfake elettorale", text: "Un audio falso del ministro circola a poche ore dal voto.", parallel: "Disinformazione sintetica e fiducia istituzionale.", a: { label: "Smentita e verifica", eff: { money: -4, pop: 8, stab: 8, inf: 8 } }, b: { label: "Oscura la rete", eff: { money: -6, pop: -14, stab: -6, inf: -10 } } },
+      { id: 45, level: 5, era: "Liv 5 · Età Contemporanea", title: "Tassa sui robot", text: "L'automazione raddoppia la produttività ma taglia posti d'ufficio.", parallel: "Dividendo tecnologico e riqualificazione.", a: { label: "Riqualifica e tassa", eff: { money: 2, pop: 10, stab: 6, inf: 6 } }, b: { label: "Detassazione piena", eff: { money: 12, pop: -12, stab: -6, inf: 4 } } },
+      { id: 46, level: 5, era: "Liv 5 · Età Contemporanea", title: "Cavi sottomarini", text: "Sabotaggi sospetti minacciano i collegamenti dati internazionali.", parallel: "Infrastrutture critiche invisibili e deterrenza.", a: { label: "Raddoppia le rotte", eff: { money: -14, pop: 4, stab: 12, inf: 10 } }, b: { label: "Minimizza l'allarme", eff: { money: 4, pop: -4, stab: -10, inf: -8 } } },
+      { id: 47, level: 5, era: "Liv 5 · Età Contemporanea", title: "Affitti nelle città", text: "I giovani lasciano i centri storici per il costo dell'abitare.", parallel: "Emergenza casa e coesione urbana.", a: { label: "Piano edilizia pubblica", eff: { money: -16, pop: 14, stab: 4, inf: 4 } }, b: { label: "Solo incentivi fiscali", eff: { money: -6, pop: -6, stab: 2, inf: 0 } } },
+      { id: 48, level: 5, era: "Liv 5 · Età Contemporanea", title: "Fondi sovrani", text: "Capitali esteri offrono di rilevare un polo strategico nazionale.", parallel: "Sovranità economica vs liquidità immediata.", a: { label: "Poni il veto", eff: { money: -8, pop: 8, stab: 2, inf: 10 } }, b: { label: "Accetta con vincoli", eff: { money: 16, pop: -8, stab: -4, inf: -8 } } },
+      { id: 49, level: 5, era: "Liv 5 · Età Contemporanea", title: "Scudo cyber", text: "Un attacco ransomware blocca ospedali e comuni in tre regioni.", parallel: "Resilienza digitale e cooperazione civile.", a: { label: "Mobilità task force", eff: { money: -14, pop: 10, stab: 12, inf: 8 } }, b: { label: "Paga il riscatto", eff: { money: -10, pop: -10, stab: -10, inf: -10 } } },
+      { id: 50, level: 5, era: "Liv 5 · Età Contemporanea", title: "Patto generazionale", text: "Il bilancio chiede una scelta chiara tra debito futuro e tutela presente.", parallel: "Sostenibilità intergenerazionale di fine ciclo.", a: { label: "Equilibrio e riforme", eff: { money: -4, pop: 8, stab: 10, inf: 10 } }, b: { label: "Scarica sul prossimo", eff: { money: 10, pop: -6, stab: -8, inf: -6 } } }
+    ];
+
+    const STORAGE_KEY = "cronache_best_v2";
+    let best = Number(localStorage.getItem(STORAGE_KEY) || 0);
+    let state = null;
 
     function initGame() {
       state = {
-        month: 1,
+        turn: 0,
+        level: 1,
+        levelAnswers: 0,
+        usedIds: new Set(),
         stats: { money: 50, pop: 50, stab: 50, inf: 50 },
-        lastCardIdx: -1,
-        gameOver: null
+        currentCard: null,
+        gameOver: false,
+        victory: false,
+        reason: ""
       };
-      document.getElementById("toast").textContent = "";
+      state.currentCard = drawCard();
+      showToast("");
       render();
     }
 
-    function pickCard() {
-      let idx = Math.floor(Math.random() * CARDS.length);
-      if (CARDS.length > 1 && idx === state.lastCardIdx) {
-        idx = (idx + 1) % CARDS.length;
-      }
-      state.lastCardIdx = idx;
-      return CARDS[idx];
+    function drawCard() {
+      const pool = CARDS.filter(c => c.level === state.level && !state.usedIds.has(c.id));
+      const fallback = CARDS.filter(c => c.level === state.level);
+      const source = pool.length ? pool : fallback;
+      const picked = source[Math.floor(Math.random() * source.length)];
+      state.usedIds.add(picked.id);
+      return picked;
     }
 
-    function checkLoss() {
-      for (const [k, v] of Object.entries(state.stats)) {
-        if (v <= 0) return LOSS_PARALLELS[`${k}_low`];
-        if (v >= 100) return LOSS_PARALLELS[`${k}_high`];
-      }
-      return null;
+    function clamp(n) {
+      return Math.max(0, Math.min(100, n));
     }
 
-    function applyChoice(choice) {
-      for (const k of Object.keys(state.stats)) {
-        state.stats[k] = Math.max(0, Math.min(100, state.stats[k] + (choice.delta[k] || 0)));
+    function choose(side) {
+      if (state.gameOver) return;
+      const eff = state.currentCard[side].eff;
+      state.stats.money = clamp(state.stats.money + eff.money);
+      state.stats.pop = clamp(state.stats.pop + eff.pop);
+      state.stats.stab = clamp(state.stats.stab + eff.stab);
+      state.stats.inf = clamp(state.stats.inf + eff.inf);
+
+      state.turn += 1;
+      state.levelAnswers += 1;
+      if (state.turn > best) {
+        best = state.turn;
+        localStorage.setItem(STORAGE_KEY, String(best));
       }
-      const loss = checkLoss();
-      if (loss) {
-        const survived = state.month - 1;
-        if (survived > best) {
-          best = survived;
-          localStorage.setItem("cst_best", String(best));
+
+      const failKey = Object.entries(state.stats).find(([, v]) => v <= 0 || v >= 100);
+      if (failKey) {
+        const [k, v] = failKey;
+        const labels = { money: "Risorse", pop: "Consenso", stab: "Ordine", inf: "Influenza" };
+        state.gameOver = true;
+        state.reason = v <= 0 ? `${labels[k]} esaurite.` : `${labels[k]} fuori controllo.`;
+        render();
+        return;
+      }
+
+      if (state.levelAnswers >= 10) {
+        if (state.level < 5) {
+          state.level += 1;
+          state.levelAnswers = 0;
+          showToast(`Nuova era: ${LEVEL_NAMES[state.level]} (Livello ${state.level}/5)`);
+        } else {
+          state.victory = true;
+          state.gameOver = true;
+          render();
+          return;
         }
-        state.gameOver = { survived, loss };
-      } else {
-        state.month += 1;
-        state.currentCard = pickCard();
       }
+
+      state.currentCard = drawCard();
       render();
     }
 
-    function setBar(id, val) {
-      const el = document.getElementById(`bar-${id}`);
-      const txt = document.getElementById(`val-${id}`);
+    function setBar(key, val) {
+      const el = document.getElementById(`${key}-bar`);
+      const txt = document.getElementById(`${key}-val`);
       el.style.width = `${val}%`;
       txt.textContent = val;
-      if (val <= 20 || val >= 80) el.style.backgroundColor = "var(--danger)";
-      else el.style.backgroundColor = "var(--accent)";
+      if (val <= 20 || val >= 85) el.style.background = "var(--danger)";
+      else if (val <= 35 || val >= 75) el.style.background = "#e08e45";
+      else el.style.background = "var(--accent)";
+    }
+
+    function showToast(msg) {
+      document.getElementById("toast").textContent = msg;
     }
 
     function shareResult() {
-      const msg = `Cronache Senza Tempo: sono sopravvissuto ${state.gameOver.survived} mesi (record: ${best}). Riuscirai a bilanciare meglio Storia e potere?`;
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(msg).then(() => {
-          document.getElementById("toast").textContent = "Risultato copiato negli appunti.";
-        });
+      const outcome = state.victory
+        ? `Ho completato tutte e 5 le ere (${state.turn}/50 scelte)!`
+        : `Sono arrivato all'Era ${state.level}/5 (${state.turn} scelte).`;
+      const text = `Cronache Senza Tempo — ${outcome} Record: ${best}. Gioca qui: ${location.href}`;
+      if (navigator.share) {
+        navigator.share({ title: "Cronache Senza Tempo", text }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => showToast("Risultato copiato negli appunti."));
       }
     }
 
     function render() {
-      document.getElementById("meta").textContent = `Mese ${state.month} · Record: ${best}`;
+      document.getElementById("meta").textContent =
+        `Era ${state.level}/5 · ${state.levelAnswers}/10 · Record: ${best}`;
+
       setBar("money", state.stats.money);
       setBar("pop", state.stats.pop);
       setBar("stab", state.stats.stab);
@@ -399,44 +362,57 @@
       const cardEl = document.getElementById("card");
       const choicesEl = document.getElementById("choices");
 
-      if (state.gameOver) {
+      if (state.gameOver && state.victory) {
         cardEl.innerHTML = `
           <div>
-            <span class="era">Fine del ciclo</span>
-            <h1 class="title">Sei durato ${state.gameOver.survived} ${state.gameOver.survived === 1 ? "mese" : "mesi"}</h1>
-            <p class="text">Una delle barre ha toccato il limite.</p>
-            <div class="parallel"><strong>Parallelo storico:</strong> ${state.gameOver.loss}</div>
+            <span class="era">Vittoria storica · 5/5 ere</span>
+            <h1 class="title">Hai attraversato 50 dilemmi</h1>
+            <p class="text">Hai tenuto in equilibrio risorse, consenso, ordine e influenza dall'Antichità all'Età Contemporanea.</p>
+            <div class="parallel"><strong>Record personale:</strong> ${best} scelte completate.</div>
           </div>
         `;
-                choicesEl.innerHTML = `
-          <button class="primary full" onclick="initGame()">Riprova</button>
-          <button class="full" onclick="shareResult()">Condividi risultato</button>
-          <a class="yt-link" href="https://youtube.com/@parallelismistorici?si=obpz6kKh3ZhWkr9M" target="_blank" rel="noopener noreferrer">
+        choicesEl.innerHTML = `
+          <button class="primary full" onclick="initGame()">Gioca di nuovo</button>
+          <button class="full" onclick="shareResult()">Condividi vittoria</button>
+          <a class="yt-link" href="${YT_URL}" target="_blank" rel="noopener noreferrer">
             Vai al canale Parallelismi Storici
           </a>
         `;
-
         return;
       }
 
-      if (!state.currentCard) state.currentCard = pickCard();
+      if (state.gameOver) {
+        cardEl.innerHTML = `
+          <div>
+            <span class="era">Fine del ciclo · Era ${state.level}/5</span>
+            <h1 class="title">Sei durato ${state.turn} scelte</h1>
+            <p class="text">${state.reason}</p>
+            <div class="parallel"><strong>Epoca raggiunta:</strong> ${LEVEL_NAMES[state.level]}.</div>
+          </div>
+        `;
+        choicesEl.innerHTML = `
+          <button class="primary full" onclick="initGame()">Riprova</button>
+          <button class="full" onclick="shareResult()">Condividi risultato</button>
+          <a class="yt-link" href="${YT_URL}" target="_blank" rel="noopener noreferrer">
+            Vai al canale Parallelismi Storici
+          </a>
+        `;
+        return;
+      }
+
       const c = state.currentCard;
       cardEl.innerHTML = `
         <div>
-          <span class="era">${c.era}</span>
+          <span class="era">${c.era} · Carta ${state.levelAnswers + 1}/10</span>
           <h1 class="title">${c.title}</h1>
           <p class="text">${c.text}</p>
+          <div class="parallel"><strong>Parallelismo:</strong> ${c.parallel}</div>
         </div>
-        <div class="parallel">Regola: non far mai toccare 0 o 100 a nessuna barra.</div>
       `;
-
-      choicesEl.innerHTML = "";
-      [c.left, c.right].forEach((choice, i) => {
-        const btn = document.createElement("button");
-        btn.textContent = choice.label;
-        btn.onclick = () => applyChoice(choice);
-        choicesEl.appendChild(btn);
-      });
+      choicesEl.innerHTML = `
+        <button onclick="choose('a')">${c.a.label}</button>
+        <button onclick="choose('b')">${c.b.label}</button>
+      `;
     }
 
     initGame();
