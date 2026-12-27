@@ -2,19 +2,23 @@
 <html lang="it">
 <head>
   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-GNENT2D7NZ');
-</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GNENT2D7NZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GNENT2D7NZ');
+  </script>
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cronache Senza Tempo — Gestionale Storico</title>
   <meta property="og:title" content="Cronache Senza Tempo — Gestionale Storico" />
   <meta property="og:description" content="5 ere, 50 dilemmi storici e 4 barre da tenere in equilibrio: sopravvivi fino all'era contemporanea." />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#12110f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <style>
     :root {
       --bg: #12110f;
@@ -114,6 +118,13 @@
       padding-left: 10px;
       line-height: 1.4;
     }
+    .rules {
+      margin: 0 0 14px;
+      padding-left: 18px;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.6;
+    }
     .choices {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -152,6 +163,7 @@
       font-weight: 600;
       background: rgba(212,163,89,0.08);
     }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -161,31 +173,61 @@
       <span id="meta">Era 1/5 · 0/10 · Record: 0</span>
     </header>
 
-    <section class="stats">
-      <div class="stat">
-        <div class="stat-top"><span>Risorse</span><span id="money-val">50</span></div>
-        <div class="bar"><div id="money-bar" class="fill"></div></div>
+    <section id="start-screen" class="card">
+      <div>
+        <span class="era">5 ere · 50 dilemmi</span>
+        <h1 class="title">Cronache Senza Tempo</h1>
+        <p class="text">
+          Un gestionale storico a bivi collegato a <strong>Parallelismi Storici</strong>. Affronta 10 scelte per epoca, dall'Antichità all'Età Contemporanea.
+        </p>
+        <ul class="rules">
+          <li><strong>4 barre in bilico:</strong> Risorse, Consenso, Ordine e Influenza.</li>
+          <li><strong>Regola d'oro:</strong> mai a 0 e mai a 100, altrimenti il ciclo finisce.</li>
+          <li><strong>Obiettivo:</strong> supera tutti i 50 dilemmi per sbloccare la vittoria.</li>
+        </ul>
       </div>
-      <div class="stat">
-        <div class="stat-top"><span>Consenso</span><span id="pop-val">50</span></div>
-        <div class="bar"><div id="pop-bar" class="fill"></div></div>
-      </div>
-      <div class="stat">
-        <div class="stat-top"><span>Ordine</span><span id="stab-val">50</span></div>
-        <div class="bar"><div id="stab-bar" class="fill"></div></div>
-      </div>
-      <div class="stat">
-        <div class="stat-top"><span>Influenza</span><span id="inf-val">50</span></div>
-        <div class="bar"><div id="inf-bar" class="fill"></div></div>
+      <div class="choices">
+        <button id="btn-start" type="button" class="primary full">Inizia la partita</button>
+        <a class="yt-link" href="https://youtube.com/@parallelismistorici?si=obpz6kKh3ZhWkr9M" target="_blank" rel="noopener noreferrer">
+          Vai al canale Parallelismi Storici
+        </a>
       </div>
     </section>
 
-    <main id="card" class="card"></main>
-    <section id="choices" class="choices"></section>
+    <div id="game-container" class="hidden">
+      <section class="stats">
+        <div class="stat">
+          <div class="stat-top"><span>Risorse</span><span id="money-val">50</span></div>
+          <div class="bar"><div id="money-bar" class="fill"></div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-top"><span>Consenso</span><span id="pop-val">50</span></div>
+          <div class="bar"><div id="pop-bar" class="fill"></div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-top"><span>Ordine</span><span id="stab-val">50</span></div>
+          <div class="bar"><div id="stab-bar" class="fill"></div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-top"><span>Influenza</span><span id="inf-val">50</span></div>
+          <div class="bar"><div id="inf-bar" class="fill"></div></div>
+        </div>
+      </section>
+
+      <main id="card" class="card" style="margin-top: 14px;"></main>
+      <section id="choices" class="choices" style="margin-top: 14px;"></section>
+    </div>
+
     <div id="toast" class="toast"></div>
   </div>
 
   <script>
+    function trackGameEvent(name, params = {}) {
+      if (typeof gtag === "function") {
+        gtag("event", name, params);
+      }
+    }
+
     const YT_URL = "https://youtube.com/@parallelismistorici?si=obpz6kKh3ZhWkr9M";
     const LEVEL_NAMES = {
       1: "Antichità",
@@ -312,6 +354,7 @@
         const labels = { money: "Risorse", pop: "Consenso", stab: "Ordine", inf: "Influenza" };
         state.gameOver = true;
         state.reason = v <= 0 ? `${labels[k]} esaurite.` : `${labels[k]} fuori controllo.`;
+        trackGameEvent("fine_ciclo", { scelte: state.turn, era: state.level, motivo: state.reason });
         render();
         return;
       }
@@ -321,9 +364,11 @@
           state.level += 1;
           state.levelAnswers = 0;
           showToast(`Nuova era: ${LEVEL_NAMES[state.level]} (Livello ${state.level}/5)`);
+          trackGameEvent("era_raggiunta", { era: state.level, nome_era: LEVEL_NAMES[state.level] });
         } else {
           state.victory = true;
           state.gameOver = true;
+          trackGameEvent("vittoria_storica", { carte_completate: state.turn });
           render();
           return;
         }
@@ -424,7 +469,23 @@
       `;
     }
 
-    initGame();
+    const startScreen = document.getElementById("start-screen");
+    const btnStart = document.getElementById("btn-start");
+    const gameContainer = document.getElementById("game-container");
+
+    if (btnStart) {
+      btnStart.addEventListener("click", () => {
+        if (startScreen) startScreen.classList.add("hidden");
+        if (gameContainer) gameContainer.classList.remove("hidden");
+        initGame();
+      });
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
